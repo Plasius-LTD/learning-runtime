@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.1.5] - 2026-12-01
+
 - Require tokenless GitHub OIDC publication, remove legacy bootstrap credentials and preserve the package-specific build and release checks.
 
 - **Added**
@@ -110,3 +124,4 @@
 [0.1.2]: https://github.com/Plasius-LTD/learning-runtime/releases/tag/v0.1.2
 [0.1.3]: https://github.com/Plasius-LTD/learning-runtime/releases/tag/v0.1.3
 [0.1.4]: https://github.com/Plasius-LTD/learning-runtime/releases/tag/v0.1.4
+[0.1.5]: https://github.com/Plasius-LTD/learning-runtime/releases/tag/v0.1.5

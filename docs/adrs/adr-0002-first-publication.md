@@ -1,5 +1,7 @@
 # ADR 0002: First publication through the existing CD workflow
 
+> Historical registration policy: the stored-credential route is retired. Current releases follow the tokenless publication design and ADR 0006.
+
 > Registration mechanics are superseded by the [shared Schema design](../design/shared-first-registration.md)
 > under Task #14. Historical secret names below are not operator instructions.
 

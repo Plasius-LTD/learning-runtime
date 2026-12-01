@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Require tokenless GitHub OIDC publication, remove legacy bootstrap credentials and preserve the package-specific build and release checks.
+
 - **Added**
   - (placeholder)
 

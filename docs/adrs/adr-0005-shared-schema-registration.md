@@ -1,5 +1,7 @@
 # ADR 0005: Shared Schema package registration
 
+> Historical registration policy: the stored-credential route is retired. Current releases follow the tokenless publication design and ADR 0006.
+
 Status: Accepted; initial registration verified, ordinary OIDC handover validation remains required.
 Date: 2026-11-24. Package Task #14, site Story #2547 and Feature #1597.
 

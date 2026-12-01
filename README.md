@@ -160,12 +160,10 @@ boundary is recorded in [ADR 0003](docs/adrs/adr-0003-bounded-robot-programs.md)
 
 ## Package registration and trusted publishing
 
-The release workflow follows the shared `@plasius/schema` template. Initial
-registration of `@plasius/learning-runtime@0.1.2` is verified and its enrollment
-descriptor is retired. Releases use main `cd.yml`, the `production` environment
-and npm Trusted Publishing through OIDC. Ordinary releases do not use `NPM_TOKEN`;
-an explicit first-registration request now fails before registry access. See the
-[registration design](docs/design/shared-first-registration.md) and
-[ADR 0005](docs/adrs/adr-0005-shared-schema-registration.md) for exact admission, credential cleanup
-and the OIDC handover checks. Each release remains incomplete until CD and npm
-registry integrity are verified.
+Initial registration is complete. All releases use main `cd.yml`, the protected
+`production` environment and GitHub-hosted npm Trusted Publishing through OIDC.
+Stored npm publishing credentials and the former registration opt-in are retired.
+The publisher uses isolated empty npm configuration and refuses missing OIDC.
+See the [tokenless publication design](docs/design/tokenless-npm-publication.md)
+and [ADR 0006](docs/adrs/adr-0006-tokenless-npm-publication.md). Package-specific
+builds, exact-main CI, sealed artifacts and post-release checks remain mandatory.

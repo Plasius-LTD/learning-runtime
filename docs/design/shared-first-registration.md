@@ -1,5 +1,7 @@
 # Shared first package registration
 
+> Historical registration policy: the stored-credential route is retired. Current releases follow the tokenless publication design and ADR 0006.
+
 Feature Plasius-LTD/plasius-ltd-site#1597, Story #2547, package Task #14.
 Inherited control: `platform.public-artifact-integrity.enabled`; all integrity checks
 remain unconditional. Publication does not enable a runtime feature.

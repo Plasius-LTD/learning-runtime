@@ -26,23 +26,21 @@ describe('first-package publication guard', () => {
       readDescriptor: () => readFirstPublicationDescriptor(file), verify, report,
     })).toBe(1);
     expect(verify).not.toHaveBeenCalled();
-    expect(report).toHaveBeenCalledWith('First-publication verification failed; check enrollment, exact main and registry absence.\n');
+    expect(report).toHaveBeenCalledWith('First-publication verification failed; credential registration is retired.\n');
   });
-  it('permits only the named package when the public registry confirms absence', async () => {
+  it('rejects even the named package when the registry would confirm absence', async () => {
     const registry = vi.fn().mockResolvedValue({ status: 404 });
-    await verifyFirstPublication(valid, registry);
-    expect(registry).toHaveBeenCalledWith('https://registry.npmjs.org/@plasius%2flearning-runtime', {
-      signal: expect.any(AbortSignal), redirect: 'error', headers: { accept: 'application/json' },
-    });
+    await expect(verifyFirstPublication(valid, registry)).rejects.toThrow('retired');
+    expect(registry).not.toHaveBeenCalled();
   });
   it.each([200, 301, 401, 403, 429, 500])('rejects registry status %i without treating errors as absence', async status => {
     await expect(verifyFirstPublication(valid,
-      vi.fn().mockResolvedValue({ status }))).rejects.toThrow('confirmed absent');
+      vi.fn().mockResolvedValue({ status }))).rejects.toThrow('retired');
   });
   it('rejects another package, a missing credential and a failed registry request', async () => {
     const registry = vi.fn();
-    await expect(verifyFirstPublication({ ...valid, packageName: '@plasius/other' }, registry)).rejects.toThrow('admission');
-    await expect(verifyFirstPublication({ ...valid, credentialPresent: false }, registry)).rejects.toThrow('admission');
+    await expect(verifyFirstPublication({ ...valid, packageName: '@plasius/other' }, registry)).rejects.toThrow('retired');
+    await expect(verifyFirstPublication({ ...valid, credentialPresent: false }, registry)).rejects.toThrow('retired');
     expect(registry).not.toHaveBeenCalled();
     await expect(verifyFirstPublication(valid,
       vi.fn().mockRejectedValue(new Error('network failure')))).rejects.toThrow();
@@ -51,10 +49,10 @@ describe('first-package publication guard', () => {
     const report = vi.fn();
     const verify = vi.fn().mockRejectedValue(new Error('private registry detail'));
     expect(await runFirstPublication(environment, { verify, report, readDescriptor: () => descriptor })).toBe(1);
-    expect(report).toHaveBeenCalledWith('First-publication verification failed; check enrollment, exact main and registry absence.\n');
+    expect(report).toHaveBeenCalledWith('First-publication verification failed; credential registration is retired.\n');
     report.mockClear();
-    expect(await runFirstPublication(environment, { verify: vi.fn().mockResolvedValue(undefined), report, readDescriptor: () => descriptor })).toBe(0);
-    expect(report).not.toHaveBeenCalled();
+    expect(await runFirstPublication(environment, { verify: vi.fn().mockResolvedValue(undefined), report, readDescriptor: () => descriptor })).toBe(1);
+    expect(report).toHaveBeenCalledWith('First-publication verification failed; credential registration is retired.\n');
   });
   it('runs the CLI boundary with a failing exit code when the managed secret is absent', async () => {
     const argv = process.argv;
@@ -68,7 +66,7 @@ describe('first-package publication guard', () => {
       // @ts-expect-error Exercise the dependency-free JavaScript CLI entry point.
       await import('../scripts/verify-first-publication.mjs');
       expect(process.exitCode).toBe(1);
-      expect(stderr).toHaveBeenCalledWith('First-publication verification failed; check enrollment, exact main and registry absence.\n');
+      expect(stderr).toHaveBeenCalledWith('First-publication verification failed; credential registration is retired.\n');
     } finally {
       process.argv = argv;
       process.exitCode = exitCode;

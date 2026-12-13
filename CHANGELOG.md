@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-12-13).
+
 - **Added**
   - (placeholder)
 
